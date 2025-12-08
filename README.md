@@ -85,6 +85,39 @@ Add to your MCP client configuration (e.g., Claude Desktop):
 }
 ```
 
+### Claude Code Configuration
+
+Add the MCP server to Claude Code using stdio transport:
+
+```bash
+# Local ROS master
+claude mcp add ros \
+  -e ROS_MASTER_URI=http://localhost:11311 \
+  -- docker run -i --rm --network host \
+  -e ROS_MASTER_URI \
+  ros_mcp-ros-mcp-server --transport stdio
+```
+
+```bash
+# Remote ROS master
+claude mcp add ros \
+  -e ROS_MASTER_URI=http://192.168.1.100:11311 \
+  -e ROS_IP=192.168.1.50 \
+  -- docker run -i --rm --network host \
+  -e ROS_MASTER_URI -e ROS_IP \
+  ros_mcp-ros-mcp-server --transport stdio
+```
+
+Other useful commands:
+
+```bash
+# List configured MCP servers
+claude mcp list
+
+# Remove the server
+claude mcp remove ros
+```
+
 ## Available Tools
 
 ### Topic Tools
