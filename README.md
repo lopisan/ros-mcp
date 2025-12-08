@@ -2,6 +2,29 @@
 
 An MCP (Model Context Protocol) server that provides LLM access to ROS1 Noetic robotic systems. Built with [FastMCP](https://gofastmcp.com) and deployed as a Docker container.
 
+## Claude Code Quick Start
+
+Add ROS MCP to Claude Code with a single command:
+
+```bash
+claude mcp add ros \
+  -e ROS_MASTER_URI=http://localhost:11311 \
+  -- docker run -i --rm --network host \
+  -e ROS_MASTER_URI \
+  ghcr.io/lopisan/ros-mcp --transport stdio
+```
+
+For remote ROS master:
+
+```bash
+claude mcp add ros \
+  -e ROS_MASTER_URI=http://192.168.1.100:11311 \
+  -e ROS_IP=192.168.1.50 \
+  -- docker run -i --rm --network host \
+  -e ROS_MASTER_URI -e ROS_IP \
+  ghcr.io/lopisan/ros-mcp --transport stdio
+```
+
 ## Features
 
 - **Topic Management**: List, publish, subscribe, and echo ROS topics
