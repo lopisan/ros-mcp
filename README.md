@@ -45,6 +45,21 @@ The server will be available at `http://localhost:8000/mcp`.
 docker compose --profile stdio up ros-mcp-server-stdio
 ```
 
+## Testing the Server
+
+### Using MCP Inspector
+
+The easiest way to test the MCP server is using the official MCP Inspector:
+
+```bash
+npx @modelcontextprotocol/inspector http://localhost:8000/mcp
+```
+
+This opens an interactive web UI where you can:
+- Browse available tools and resources
+- Test tool calls with custom parameters
+- View server responses in real-time
+
 ## Configuration
 
 ### Environment Variables
